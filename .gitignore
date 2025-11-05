@@ -41,3 +41,7 @@ app-example
 # generated native folders
 /ios
 /android
+
+# EAS
+google-play-service-account.json
+*.keystore
