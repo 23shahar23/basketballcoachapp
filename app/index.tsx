@@ -98,6 +98,15 @@ export default function Index() {
 
             const userData = userDoc.data();
 
+            // Check if user has selected a role yet
+            if (!userData.role) {
+              // No role selected yet - go to role selection
+              setIsAuthenticated(false);
+              setRedirectPath('/RoleSelectionScreen');
+              setIsLoading(false);
+              return;
+            }
+
             // Check if user completed onboarding
             if (!userData.onboardingCompleted) {
               // Has role but not onboarded

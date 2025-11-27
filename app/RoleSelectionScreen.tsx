@@ -1,15 +1,18 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-  ImageBackground,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
   Dimensions,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+
+const coachMascot = require('../assets/images/coach-mascot.svg');
+const playerMascot = require('../assets/images/player-mascot.svg');
 
 const { width } = Dimensions.get('window');
 
@@ -33,13 +36,7 @@ export default function RoleSelectionScreen() {
   };
 
   return (
-    <ImageBackground
-      source={require('../assets/images/basketball-hero.jpg')}
-      style={styles.backgroundImage}
-      resizeMode="cover"
-    >
-      <View style={styles.overlay} />
-
+    <View style={styles.background}>
       <View style={styles.container}>
         {/* Title */}
         <View style={styles.header}>
@@ -58,14 +55,11 @@ export default function RoleSelectionScreen() {
             onPress={() => handleSelectRole('player')}
             activeOpacity={0.8}
           >
-            <View style={[
-              styles.iconCircle,
-              selectedRole === 'player' && styles.iconCircleSelected,
-            ]}>
-              <FontAwesome5
-                name="basketball-ball"
-                size={40}
-                color={selectedRole === 'player' ? '#FFFFFF' : '#F97316'}
+            <View style={styles.mascotContainer}>
+              <Image
+                source={playerMascot}
+                style={styles.playerMascotImage}
+                contentFit="contain"
               />
             </View>
             <Text style={[
@@ -96,14 +90,11 @@ export default function RoleSelectionScreen() {
             onPress={() => handleSelectRole('coach')}
             activeOpacity={0.8}
           >
-            <View style={[
-              styles.iconCircle,
-              selectedRole === 'coach' && styles.iconCircleSelected,
-            ]}>
-              <FontAwesome5
-                name="clipboard-list"
-                size={40}
-                color={selectedRole === 'coach' ? '#FFFFFF' : '#F97316'}
+            <View style={styles.mascotContainer}>
+              <Image
+                source={coachMascot}
+                style={styles.mascotImage}
+                contentFit="contain"
               />
             </View>
             <Text style={[
@@ -149,19 +140,14 @@ export default function RoleSelectionScreen() {
           </Text>
         </View>
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  backgroundImage: {
+  background: {
     flex: 1,
-    width: '100%',
-    height: '100%',
-  },
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: '#FFFFFF',
   },
   container: {
     flex: 1,
@@ -175,20 +161,14 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#F97316',
+    color: '#000000',
     textAlign: 'center',
     marginBottom: 10,
-    textShadowColor: '#fff',
-    textShadowOffset: { width: -1, height: -1 },
-    textShadowRadius: 2,
   },
   subtitle: {
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#6B7280',
     textAlign: 'center',
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   rolesContainer: {
     flexDirection: 'row',
@@ -197,13 +177,19 @@ const styles = StyleSheet.create({
   },
   roleCard: {
     flex: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    backgroundColor: '#F9FAFB',
     borderRadius: 20,
     padding: 24,
     alignItems: 'center',
-    borderWidth: 3,
-    borderColor: 'transparent',
+    borderWidth: 2,
+    borderColor: '#E5E7EB',
     minHeight: 240,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    overflow: 'visible',
   },
   roleCardSelected: {
     borderColor: '#F97316',
@@ -222,6 +208,28 @@ const styles = StyleSheet.create({
   },
   iconCircleSelected: {
     backgroundColor: '#F97316',
+  },
+  mascotContainer: {
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    backgroundColor: 'transparent',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 16,
+    overflow: 'visible',
+  },
+  mascotImage: {
+    width: 190,
+    height: 190,
+    position: 'absolute',
+    top: -5,
+  },
+  playerMascotImage: {
+    width: 190,
+    height: 190,
+    position: 'absolute',
+    top: 8,
   },
   roleTitle: {
     fontSize: 20,
@@ -251,17 +259,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: '#F97316',
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 50,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 4,
+    shadowColor: '#F97316',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    elevation: 10,
     marginBottom: 20,
   },
   continueButtonDisabled: {
@@ -274,7 +280,7 @@ const styles = StyleSheet.create({
   },
   infoBox: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+    backgroundColor: '#EFF6FF',
     borderRadius: 12,
     padding: 12,
     gap: 10,
@@ -283,11 +289,8 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 13,
-    color: '#FFFFFF',
+    color: '#1F2937',
     flex: 1,
     textAlign: 'right',
-    textShadowColor: 'rgba(0, 0, 0, 0.5)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
   },
 });

@@ -1,9 +1,21 @@
 import { Tabs } from 'expo-router';
-import { FontAwesome5, Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet } from 'react-native';
 import { useState, useEffect } from 'react';
 import { auth, db } from '../../config/firebase';
 import { doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
+
+function TabIcon({ name, outlineName, color, size, focused }: {
+  name: keyof typeof Ionicons.glyphMap;
+  outlineName: keyof typeof Ionicons.glyphMap;
+  color: string;
+  size: number;
+  focused: boolean;
+}) {
+  return (
+    <Ionicons name={focused ? name : outlineName} size={size} color={color} />
+  );
+}
 
 function TabBarBadge({ count }: { count: number }) {
   if (count === 0) return null;
@@ -100,26 +112,44 @@ export default function TabLayout() {
         name="home"
         options={{
           title: 'בית',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <TabIcon
+              name="home"
+              outlineName="home-outline"
+              color={color}
+              size={size}
+              focused={focused}
+            />
           ),
         }}
       />
       <Tabs.Screen
         name="schedule"
         options={{
-          title: 'לוח שנה',
-          tabBarIcon: ({ color, size }) => (
-            <FontAwesome5 name="calendar-alt" size={size + 4} color={color} />
+          title: 'לוח זמנים',
+          tabBarIcon: ({ color, size, focused }) => (
+            <TabIcon
+              name="calendar"
+              outlineName="calendar-outline"
+              color={color}
+              size={size}
+              focused={focused}
+            />
           ),
         }}
       />
       <Tabs.Screen
         name="videos"
         options={{
-          title: 'ספריית וידיאו',
-          tabBarIcon: ({ color, size }) => (
-            <FontAwesome5 name="video" size={size} color={color} />
+          title: 'סרטונים',
+          tabBarIcon: ({ color, size, focused }) => (
+            <TabIcon
+              name="videocam"
+              outlineName="videocam-outline"
+              color={color}
+              size={size}
+              focused={focused}
+            />
           ),
         }}
       />
@@ -127,9 +157,9 @@ export default function TabLayout() {
         name="team"
         options={{
           title: 'קבוצה',
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color, size, focused }) => (
             <View>
-              <Ionicons name="people" size={size} color={color} />
+              <Ionicons name={focused ? "people" : "people-outline"} size={size} color={color} />
               <TabBarBadge count={unreadCount} />
             </View>
           ),

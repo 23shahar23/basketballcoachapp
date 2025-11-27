@@ -13,9 +13,20 @@ import {
 } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { auth, db } from '../config/firebase';
 
+const detectiveMascot = require('../assets/images/detective-mascot.svg');
+const agentMascot = require('../assets/images/agent-mascot.svg');
+const babylevelMascot = require('../assets/images/babylevel.svg');
+const playerMascot = require('../assets/images/player-mascot.svg');
+const averagelevelMascot = require('../assets/images/averagelevel.svg');
+const advancelevelMascot = require('../assets/images/advancelevel.svg');
+const whatsyourlevelMascot = require('../assets/images/whatsyourlevel.svg');
+
 const { width } = Dimensions.get('window');
+const playerWelcomeMascot = require('../assets/images/player-welcome.svg');
 
 type OnboardingData = {
   name: string;
@@ -245,9 +256,13 @@ export default function OnboardingScreen() {
       >
         {/* Step 0: Welcome */}
         {currentStep === 0 && (
-          <View style={styles.stepContainer}>
-            <Text style={styles.emoji}>🏀</Text>
-            <Text style={styles.title}>{t('onboarding.step0Title')}</Text>
+          <View style={styles.welcomeStepContainer}>
+            <Text style={styles.welcomeTitle}>{t('onboarding.step0Title')}</Text>
+            <Image
+              source={playerWelcomeMascot}
+              style={styles.welcomeMascot}
+              contentFit="contain"
+            />
             <Text style={styles.description}>{t('onboarding.step0Description')}</Text>
           </View>
         )}
@@ -255,9 +270,14 @@ export default function OnboardingScreen() {
         {/* Step 1: Personal Info */}
         {currentStep === 1 && (
           <View style={styles.stepContainer}>
-            <Text style={styles.emoji}>👋</Text>
-            <Text style={styles.title}>{t('onboarding.step1Title')}</Text>
-            <Text style={styles.subtitle}>{t('onboarding.step1Subtitle')}</Text>
+            <Text style={styles.welcomeTitle}>{t('onboarding.step1Title')}</Text>
+            <Image
+              source={detectiveMascot}
+              style={styles.welcomeMascot}
+              contentFit="contain"
+            />
+            <Text style={styles.description}>{t('onboarding.step1Subtitle')}</Text>
+            <Text style={styles.subtitleInfo}>{t('onboarding.step1Info')}</Text>
 
             <View style={styles.inputContainer}>
               <Text style={styles.label}>{t('onboarding.nameLabel')}</Text>
@@ -312,9 +332,13 @@ export default function OnboardingScreen() {
         {/* Step 2: Team Invite Code (Optional) */}
         {currentStep === 2 && (
           <View style={styles.stepContainer}>
-            <Text style={styles.emoji}>🎟️</Text>
-            <Text style={styles.title}>{t('onboarding.step2InviteTitle')}</Text>
-            <Text style={styles.subtitle}>{t('onboarding.step2InviteSubtitle')}</Text>
+            <Text style={styles.welcomeTitle}>{t('onboarding.step2InviteTitle')}</Text>
+            <Image
+              source={agentMascot}
+              style={styles.agentMascot}
+              contentFit="contain"
+            />
+            <Text style={styles.description}>{t('onboarding.step2InviteSubtitle')}</Text>
 
             <View style={styles.inputContainer}>
               <Text style={styles.label}>{t('onboarding.inviteCodeLabel')}</Text>
@@ -351,15 +375,23 @@ export default function OnboardingScreen() {
         {/* Step 3: Level */}
         {currentStep === 3 && (
           <View style={styles.stepContainer}>
-            <Text style={styles.emoji}>🏀</Text>
             <Text style={styles.title}>{t('onboarding.step2Title')}</Text>
+            <Image
+              source={whatsyourlevelMascot}
+              style={styles.whatsyourlevelMascot}
+              contentFit="contain"
+            />
             <Text style={styles.subtitle}>{t('onboarding.step2Subtitle')}</Text>
 
             <TouchableOpacity
               style={[styles.optionCard, data.level === 'beginner' && styles.optionCardSelected]}
               onPress={() => setData({ ...data, level: 'beginner' })}
             >
-              <Text style={styles.optionIcon}>🟢</Text>
+              <Image
+                source={babylevelMascot}
+                style={styles.levelMascotIcon}
+                contentFit="contain"
+              />
               <View style={styles.optionTextContainer}>
                 <Text style={styles.optionTitle}>{t('onboarding.beginnerTitle')}</Text>
                 <Text style={styles.optionDescription}>{t('onboarding.beginnerDesc')}</Text>
@@ -373,7 +405,11 @@ export default function OnboardingScreen() {
               ]}
               onPress={() => setData({ ...data, level: 'intermediate' })}
             >
-              <Text style={styles.optionIcon}>🟡</Text>
+              <Image
+                source={averagelevelMascot}
+                style={{ width: 180, height: 180, marginRight: 16, marginTop: 60, marginLeft: -50 }}
+                contentFit="contain"
+              />
               <View style={styles.optionTextContainer}>
                 <Text style={styles.optionTitle}>{t('onboarding.intermediateTitle')}</Text>
                 <Text style={styles.optionDescription}>{t('onboarding.intermediateDesc')}</Text>
@@ -384,7 +420,11 @@ export default function OnboardingScreen() {
               style={[styles.optionCard, data.level === 'advanced' && styles.optionCardSelected]}
               onPress={() => setData({ ...data, level: 'advanced' })}
             >
-              <Text style={styles.optionIcon}>🔴</Text>
+              <Image
+                source={advancelevelMascot}
+                style={{ width: 180, height: 180, marginRight: 16, marginTop: 75, marginLeft: -50 }}
+                contentFit="contain"
+              />
               <View style={styles.optionTextContainer}>
                 <Text style={styles.optionTitle}>{t('onboarding.advancedTitle')}</Text>
                 <Text style={styles.optionDescription}>{t('onboarding.advancedDesc')}</Text>
@@ -516,15 +556,30 @@ export default function OnboardingScreen() {
           </TouchableOpacity>
         )}
 
-        <TouchableOpacity
-          style={[styles.nextButton, !canProceed() && styles.nextButtonDisabled]}
-          onPress={handleNext}
-          disabled={!canProceed()}
-        >
-          <Text style={styles.nextButtonText}>
-            {currentStep === totalSteps - 1 ? t('onboarding.finish') : t('onboarding.continue')}
-          </Text>
-        </TouchableOpacity>
+        {canProceed() ? (
+          <TouchableOpacity
+            style={styles.nextButtonWrapper}
+            onPress={handleNext}
+            activeOpacity={0.8}
+          >
+            <LinearGradient
+              colors={['#FB923C', '#F97316', '#EA580C']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.nextButton}
+            >
+              <Text style={styles.nextButtonText}>
+                {currentStep === totalSteps - 1 ? t('onboarding.finish') : t('onboarding.continue')}
+              </Text>
+            </LinearGradient>
+          </TouchableOpacity>
+        ) : (
+          <View style={[styles.nextButton, styles.nextButtonDisabled]}>
+            <Text style={styles.nextButtonText}>
+              {currentStep === totalSteps - 1 ? t('onboarding.finish') : t('onboarding.continue')}
+            </Text>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -581,6 +636,28 @@ const styles = StyleSheet.create({
   stepContainer: {
     alignItems: 'center',
   },
+  welcomeStepContainer: {
+    alignItems: 'center',
+    marginTop: -20,
+  },
+  welcomeTitle: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#000000',
+    marginBottom: 16,
+    textAlign: 'center',
+  },
+  welcomeMascot: {
+    width: 280,
+    height: 280,
+    marginBottom: -120,
+  },
+  agentMascot: {
+    width: 250,
+    height: 250,
+    marginTop: -40,
+    marginBottom: -40,
+  },
   emoji: {
     fontSize: 60,
     marginBottom: 20,
@@ -588,7 +665,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#f97316',
+    color: '#000000',
     marginBottom: 8,
     textAlign: 'center',
   },
@@ -719,6 +796,7 @@ const styles = StyleSheet.create({
   },
   optionCard: {
     width: '100%',
+    height: 100,
     flexDirection: 'row',
     alignItems: 'center',
     padding: 20,
@@ -726,14 +804,31 @@ const styles = StyleSheet.create({
     borderColor: '#ddd',
     borderRadius: 12,
     marginBottom: 12,
+    overflow: 'visible',
   },
   optionCardSelected: {
     borderColor: '#f97316',
-    backgroundColor: '#fff5f0',
+    backgroundColor: 'transparent',
   },
   optionIcon: {
     fontSize: 30,
     marginRight: 16,
+  },
+  levelMascotIcon: {
+    width: 60,
+    height: 60,
+    marginRight: 16,
+  },
+  whatsyourlevelMascot: {
+    width: 300,
+    height: 300,
+    marginTop: -35,
+    marginBottom: -135,
+  },
+  levelScreenMascot: {
+    width: 200,
+    height: 200,
+    marginBottom: 10,
   },
   optionTextContainer: {
     flex: 1,
@@ -834,7 +929,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderWidth: 2,
     borderColor: '#f97316',
-    borderRadius: 12,
+    borderRadius: 50,
     alignItems: 'center',
   },
   backButtonText: {
@@ -842,19 +937,46 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#f97316',
   },
-  nextButton: {
+  nextButtonWrapper: {
     flex: 2,
+    shadowColor: '#F97316',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    elevation: 10,
+  },
+  nextButton: {
     paddingVertical: 16,
-    backgroundColor: '#f97316',
-    borderRadius: 12,
+    borderRadius: 50,
     alignItems: 'center',
   },
   nextButtonDisabled: {
+    flex: 2,
     backgroundColor: '#ddd',
+    shadowColor: '#999',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 5,
   },
   nextButtonText: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#fff',
+  },
+  mascotContainer: {
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  detectiveMascot: {
+    width: 200,
+    height: 200,
+  },
+  subtitleInfo: {
+    fontSize: 14,
+    color: '#888',
+    marginBottom: 20,
+    textAlign: 'center',
+    paddingHorizontal: 20,
   },
 });

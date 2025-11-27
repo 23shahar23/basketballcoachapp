@@ -45,3 +45,4 @@ app-example
 # EAS
 google-play-service-account.json
 *.keystore
+.firebase/

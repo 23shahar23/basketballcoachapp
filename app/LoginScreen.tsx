@@ -158,6 +158,14 @@ export default function LoginScreen() {
 
       const userData = userDocSnap.data();
 
+      // Check if user has selected a role yet
+      if (!userData.role) {
+        // No role selected yet - go to role selection
+        router.replace('/RoleSelectionScreen');
+        setLoading(false);
+        return;
+      }
+
       // Check if onboarding is complete
       if (!userData.onboardingCompleted) {
         // Has role but needs onboarding

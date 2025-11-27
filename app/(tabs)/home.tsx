@@ -16,6 +16,9 @@ import { CalendarIcon } from '../../components/icons/CalendarIcon';
 import { StatisticsIcon } from '../../components/icons/StatisticsIcon';
 import { ChallengesIcon } from '../../components/icons/ChallengesIcon';
 import { GamesIcon } from '../../components/icons/GamesIcon';
+import { LevelIcon } from '../../components/icons/LevelIcon';
+import { StreakIcon } from '../../components/icons/StreakIcon';
+import { DiamondIcon } from '../../components/icons/DiamondIcon';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -165,23 +168,20 @@ export default function HomeScreen() {
         <View style={styles.headerContent}>
           {/* Level Badge - Left */}
           <View style={styles.levelBadge}>
-            <FontAwesome5 name="trophy" size={28} color={badgeTier.color} />
+            <LevelIcon size={42} />
             <Text style={styles.levelNumber}>{stats.level}</Text>
           </View>
 
           {/* Streak Display - Center */}
           <View style={styles.streakContainer}>
-            <Ionicons name="flame" size={24} color="#FFA500" />
-            <Text style={[styles.streakText, { color: '#FFA500' }]}>1</Text>
+            <StreakIcon size={32} />
+            <Text style={[styles.streakText, { color: '#FFA500' }]}>{stats.currentStreak}</Text>
           </View>
 
           {/* Gems Display - Second Third */}
           <View style={styles.gemsContainer}>
-            <Image
-              source={require('../../assets/images/gem.png')}
-              style={styles.gemImage}
-            />
-            <Text style={[styles.gemsText, { color: '#60A5FA' }]}>1</Text>
+            <DiamondIcon size={28} />
+            <Text style={[styles.gemsText, { color: '#60A5FA' }]}>{stats.gems}</Text>
           </View>
 
           <TouchableOpacity
@@ -195,20 +195,29 @@ export default function HomeScreen() {
 
       {/* XP Progress Section */}
       <View style={styles.xpSection}>
-        <LinearGradient
-          colors={['#FB923C', '#F97316', '#EF4444']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.xpCard}
-        >
+        <View style={styles.xpCard}>
           <View style={styles.xpLabelRow}>
-            <Text style={styles.xpLabel}>Level {stats.level}</Text>
-            <Text style={styles.xpLabel}>{stats.currentLevelXP}/{currentLevelTotalXP}</Text>
+            <Text style={styles.xpLabelLeft}>Level {stats.level}</Text>
+            <Text style={styles.xpLabelRight}>{currentLevelTotalXP - stats.currentLevelXP} XP to Level {stats.level + 1}</Text>
           </View>
           <View style={styles.xpBarContainer}>
-            <View style={[styles.xpBarFill, { width: `${progressPercent}%` }]} />
+            {/* Glow layer */}
+            <View style={[styles.xpBarGlow, { width: `${progressPercent}%` }]} />
+            {/* Fill layer */}
+            <View style={[styles.xpBarFillClip, { width: `${progressPercent}%` }]}>
+              <LinearGradient
+                colors={['#FB923C', '#FB923C', '#F97316', '#EA580C']}
+                locations={[0, 0.5, 0.75, 1]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.xpBarGradient}
+              />
+            </View>
+            <View style={styles.xpTextContainer}>
+              <Text style={styles.xpPercentText}>{stats.currentLevelXP}/{currentLevelTotalXP}</Text>
+            </View>
           </View>
-        </LinearGradient>
+        </View>
       </View>
 
       {/* Daily Tip Card */}
@@ -225,68 +234,80 @@ export default function HomeScreen() {
         {/* Row 1 */}
         <View style={styles.gridRow}>
           {/* Card 1 - Training Schedule */}
-          <TouchableOpacity style={styles.gridCard} onPress={() => router.push('/WeeklyBoardScreen')}>
+          <TouchableOpacity style={[styles.gridCard, { shadowColor: '#3EB5B5' }]} onPress={() => router.push('/WeeklyBoardScreen')}>
             <LinearGradient
-              colors={['#FFFFFF', '#F9FAFB']}
+              colors={['#7DD8D8', '#3EB5B5', '#2A9D9D']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.gradientCard}
             >
-              <CalendarIcon size={44} color="#FB923C" />
-              <Text style={[styles.gradientCardTitle, { color: '#1F2937' }]}>לוח{'\n'}אימונים</Text>
+              <View style={styles.cardIconContainer}>
+                <FontAwesome5 name="calendar-alt" size={45} color="#FFFFFF" />
+              </View>
+              <View style={styles.cardTextContainer}>
+                <Text style={styles.cardTitleHebrew}>לוח אימונים</Text>
+              </View>
             </LinearGradient>
           </TouchableOpacity>
 
           {/* Card 2 - Statistics */}
-          <TouchableOpacity style={styles.gridCard} onPress={() => router.push('/StatisticsScreen')}>
+          <TouchableOpacity style={[styles.gridCard, { shadowColor: '#7B8EF7' }]} onPress={() => router.push('/StatisticsScreen')}>
             <LinearGradient
-              colors={['#FFFFFF', '#F9FAFB']}
+              colors={['#8B9DF7', '#7B8EF7', '#A87BE8']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.gradientCard}
             >
-              <View style={{ marginTop: -100 }}>
-                <StatisticsIcon size={300} color="#60A5FA" />
+              <View style={styles.cardIconContainer}>
+                <FontAwesome5 name="chart-line" size={45} color="#FFFFFF" />
               </View>
-              <Text style={[styles.gradientCardTitle, { color: '#1F2937' }]}>סטטיסטיקות</Text>
+              <View style={styles.cardTextContainer}>
+                <Text style={styles.cardTitleHebrew}>סטטיסטיקות</Text>
+              </View>
             </LinearGradient>
           </TouchableOpacity>
         </View>
 
         {/* Row 2 */}
         <View style={styles.gridRow}>
-          {/* Card 3 - Games Schedule */}
-          <TouchableOpacity style={styles.gridCard} onPress={() => router.push('/GamesScreen')}>
+          {/* Card 3 - Games */}
+          <TouchableOpacity style={[styles.gridCard, { shadowColor: '#FFA726' }]} onPress={() => router.push('/GamesScreen')}>
             <LinearGradient
-              colors={['#FFFFFF', '#F9FAFB']}
+              colors={['#FFB74D', '#FFA726', '#F57C00']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.gradientCard}
             >
-              <View style={{ marginTop: -80 }}>
-                <GamesIcon size={350} color="#F97316" />
+              <View style={styles.cardIconContainer}>
+                <FontAwesome5 name="basketball-ball" size={45} color="#FFFFFF" />
               </View>
-              <Text style={[styles.gradientCardTitle, { color: '#1F2937' }]}>משחקים</Text>
+              <View style={styles.cardTextContainer}>
+                <Text style={styles.cardTitleHebrew}>משחקים</Text>
+              </View>
             </LinearGradient>
           </TouchableOpacity>
 
           {/* Card 4 - Challenges */}
-          <TouchableOpacity style={styles.gridCard} onPress={() => router.push('/ChallengesScreen')}>
+          <TouchableOpacity style={[styles.gridCard, { shadowColor: '#FF6B6B' }]} onPress={() => router.push('/ChallengesScreen')}>
             <LinearGradient
-              colors={['#FFFFFF', '#F9FAFB']}
+              colors={['#FF7B7B', '#FF6B6B', '#E85555']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.gradientCard}
             >
-              <View style={styles.iconWithBadge}>
-                <ChallengesIcon size={44} color="#EF4444" />
-                {activeChallengesCount > 0 && (
-                  <View style={styles.challengeBadge}>
-                    <Text style={styles.challengeBadgeText}>{activeChallengesCount}</Text>
-                  </View>
-                )}
+              <View style={styles.cardIconContainer}>
+                <View style={styles.iconWithBadge}>
+                  <FontAwesome5 name="trophy" size={45} color="#FFFFFF" />
+                  {activeChallengesCount > 0 && (
+                    <View style={styles.challengeBadge}>
+                      <Text style={styles.challengeBadgeText}>{activeChallengesCount}</Text>
+                    </View>
+                  )}
+                </View>
               </View>
-              <Text style={[styles.gradientCardTitle, { color: '#1F2937' }]}>אתגרים</Text>
+              <View style={styles.cardTextContainer}>
+                <Text style={styles.cardTitleHebrew}>אתגרים</Text>
+              </View>
             </LinearGradient>
           </TouchableOpacity>
         </View>
@@ -357,6 +378,23 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#1F2937',
   },
+  streakBadge: {
+    position: 'relative',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  streakNumber: {
+    position: 'absolute',
+    top: 0,
+    right: 2,
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0, 0, 0, 0.5)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 1,
+  },
   gemsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -376,43 +414,67 @@ const styles = StyleSheet.create({
     position: 'relative',
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 6,
   },
   levelNumber: {
     position: 'absolute',
-    top: 2,
-    fontSize: 14,
+    top: 0,
+    right: 2,
+    fontSize: 13,
     fontWeight: 'bold',
     color: '#FFFFFF',
     textShadowColor: 'rgba(0, 0, 0, 0.5)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 1,
   },
   gridContainer: {
-    padding: 16,
-    paddingTop: 160,
-    gap: 12,
+    padding: 20,
+    paddingTop: 120,
+    gap: 20,
   },
   gridRow: {
     flexDirection: 'row',
-    gap: 12,
-    height: 110,
+    gap: 20,
+    height: 130,
   },
   gridCard: {
     flex: 1,
     borderRadius: 20,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 20,
+    elevation: 15,
   },
   gradientCard: {
     flex: 1,
     justifyContent: 'space-between',
-    padding: 12,
-    paddingTop: 14,
-    paddingBottom: 14,
+    alignItems: 'center',
+    padding: 16,
+    paddingTop: 24,
+    paddingBottom: 16,
+    borderRadius: 20,
+    overflow: 'hidden',
+  },
+  cardIconContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  cardTextContainer: {
+    alignItems: 'center',
+  },
+  cardTitleEnglish: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  cardTitleHebrew: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
   },
   gridCardContent: {
     flex: 1,
@@ -440,21 +502,19 @@ const styles = StyleSheet.create({
   },
   challengeBadge: {
     position: 'absolute',
-    top: -8,
-    right: -8,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    minWidth: 24,
-    height: 24,
+    top: -5,
+    right: -10,
+    backgroundColor: '#FFA726',
+    borderRadius: 10,
+    minWidth: 20,
+    height: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 6,
-    borderWidth: 2,
-    borderColor: '#EF4444',
+    paddingHorizontal: 5,
   },
   challengeBadgeText: {
-    color: '#EF4444',
-    fontSize: 12,
+    color: '#FFFFFF',
+    fontSize: 11,
     fontWeight: 'bold',
   },
   bottomButtonContainer: {
@@ -467,11 +527,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 18,
     borderRadius: 25,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowColor: '#F97316',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 15,
+    elevation: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   playIcon: {
     marginRight: 10,
@@ -486,40 +548,72 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   xpCard: {
-    borderRadius: 12,
-    padding: 8,
-    paddingHorizontal: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 3,
+    backgroundColor: 'transparent',
   },
   xpLabelRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 6,
+    marginBottom: 8,
   },
-  xpLabel: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+  xpLabelLeft: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#6B7280',
+  },
+  xpLabelRight: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#6B7280',
   },
   xpBarContainer: {
-    height: 6,
-    backgroundColor: 'rgba(0, 0, 0, 0.15)',
-    borderRadius: 3,
+    height: 36,
+    backgroundColor: '#D1D5DB',
+    borderRadius: 18,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 3,
+    position: 'relative',
+  },
+  xpBarGlow: {
+    position: 'absolute',
+    top: -2,
+    left: 0,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(249, 115, 22, 0.1)',
+  },
+  xpBarFillClip: {
+    height: '100%',
+    borderRadius: 18,
     overflow: 'hidden',
   },
-  xpBarFill: {
+  xpBarGradient: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: 1000,
     height: '100%',
-    backgroundColor: '#FDE68A',
-    borderRadius: 3,
+  },
+  xpTextContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   xpPercentText: {
     color: '#FFFFFF',
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: 'bold',
+    textShadowColor: 'rgba(0, 0, 0, 0.3)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   tipCard: {
     flexDirection: 'row',
